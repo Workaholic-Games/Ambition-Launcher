@@ -2118,7 +2118,6 @@ uppercase = true
 wait_time = 0.25
 
 [node name="User" type="Control" parent="." unique_id=1895220794]
-visible = false
 z_index = 2
 anchors_preset = 0
 offset_right = 40.0
@@ -2175,7 +2174,6 @@ offset_bottom = 312.0
 text = "Exit Account Menu"
 
 [node name="Avatar Selection" type="Panel" parent="User" unique_id=1458801354]
-visible = false
 layout_mode = 0
 offset_left = 138.0
 offset_top = 48.0
@@ -2195,13 +2193,31 @@ theme_override_constants/v_separation = 2
 columns = 14
 
 [node name="Back" type="Button" parent="User/Avatar Selection" unique_id=1300002806]
-custom_minimum_size = Vector2(208, 24)
+custom_minimum_size = Vector2(150.87, 24)
 layout_mode = 0
-offset_left = 134.0
+offset_left = 159.0
 offset_top = 280.0
-offset_right = 342.0
+offset_right = 309.87
 offset_bottom = 304.0
 text = "Back"
+
+[node name="Import" type="Button" parent="User/Avatar Selection" unique_id=1423326615]
+custom_minimum_size = Vector2(150.87, 24)
+layout_mode = 0
+offset_left = -15.0
+offset_top = 280.0
+offset_right = 135.87
+offset_bottom = 304.0
+text = "Import"
+
+[node name="Create" type="Button" parent="User/Avatar Selection" unique_id=1319898016]
+custom_minimum_size = Vector2(150.87, 24)
+layout_mode = 0
+offset_left = 332.0
+offset_top = 280.0
+offset_right = 482.87
+offset_bottom = 304.0
+text = "Create"
 
 [node name="Username" type="Panel" parent="." unique_id=130943005]
 visible = false
@@ -2689,10 +2705,16 @@ bus = &"Music"
 environment = SubResource("Environment_3a0l5")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1466749144]
+visible = false
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=258332953]
 build_mode = 1
 polygon = PackedVector2Array(0, 360, 0, 0, 640, 0, 640, 360)
+
+[node name="FileDialog" type="FileDialog" parent="." unique_id=1578427125]
+title = "Open a File"
+file_mode = 0
+access = 2
 
 [connection signal="pressed" from="Panel/Tabs/Buttons/Library" to="Panel/Tabs" method="_on_library_pressed"]
 [connection signal="pressed" from="Panel/Tabs/Buttons/Store" to="Panel/Tabs" method="_on_store_pressed"]
@@ -2727,6 +2749,8 @@ polygon = PackedVector2Array(0, 360, 0, 0, 640, 0, 640, 360)
 [connection signal="pressed" from="User/Change Avatar" to="User" method="_on_change_avatar_pressed"]
 [connection signal="pressed" from="User/Back" to="User" method="_on_back_pressed"]
 [connection signal="pressed" from="User/Avatar Selection/Back" to="User" method="_on_button_pressed"]
+[connection signal="pressed" from="User/Avatar Selection/Import" to="Avatar" method="_on_import_pressed"]
+[connection signal="pressed" from="User/Avatar Selection/Create" to="Avatar" method="_on_create_pressed"]
 [connection signal="text_changed" from="Username/LineEdit" to="Username" method="_on_line_edit_text_changed"]
 [connection signal="pressed" from="Username/Button" to="Username" method="_on_button_pressed"]
 [connection signal="pressed" from="Username/Close" to="Username" method="_on_close_pressed"]
@@ -2765,3 +2789,4 @@ polygon = PackedVector2Array(0, 360, 0, 0, 640, 0, 640, 360)
 [connection signal="request_completed" from="Modpack" to="Settings" method="_on_modpack_request_completed"]
 [connection signal="finished" from="Music" to="." method="_on_music_finished"]
 [connection signal="finished" from="Shuffle" to="." method="_on_shuffle_finished"]
+[connection signal="file_selected" from="FileDialog" to="Avatar" method="_on_file_dialog_file_selected"]
