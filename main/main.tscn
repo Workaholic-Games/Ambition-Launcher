@@ -1574,29 +1574,9 @@ offset_top = -36.0
 offset_right = 590.0
 offset_bottom = 284.0
 bbcode_enabled = true
-text = "Added the ability to customize the launchers font (May vary in visual quality)
+text = "Added the ability to Import Custom Avatars.
 
-Overhauled how library items worked and made it super cool
-
-Changed the Developer Menu.
-Changed the Account Menu.
-Changed Custom Cursor Textures and added the Moon Cursor
-Changed some of the Avatars
-Added Mortisha Moon, Moothics Cow and Smoking Seedling Avatars
-
-Bunch of UI changes and improved existing UI themes.
-
-Added the following UI themes:
--High Contrast
--J.A.R.V.I.S
--Evergreen Forest
--Neon
-
-Reduced Frequency of advertisements in the Workaholic Drops feature
-
-Removed Herobrine
-
-Thanks for using the launcher! :D"
+Fixed a bug on MacOS where launcher would cycle updating forever"
 
 [node name="NEW" type="Label" parent="Changelog" unique_id=1038032721]
 visible = false
